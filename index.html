@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sprite Cropper</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>
+    Sprite Cropper
+    <h8 id="brandAttribution">by BoomingRED</h8>
+        </h1>
+        <p class="subtitle">Upload sprite sheet PNG untuk memulai.</p>
+
+        <!-- Upload Area -->
+        <section class="upload-section">
+
+            <div id="dropZone" class="drop-zone">
+
+                <div class="upload-icon">↑</div>
+
+                <h2>Drop PNG di sini</h2>
+
+                <p>atau</p>
+
+                <button id="selectButton" type="button">
+                    Pilih File PNG
+                </button>
+
+                <input
+                    id="fileInput"
+                    type="file"
+                    accept=".png,image/png"
+                    hidden
+                >
+
+                <small>Hanya file PNG yang diperbolehkan</small>
+
+            </div>
+
+        </section>
+
+
+        <!-- File Information -->
+        <section id="fileInfo" class="file-info hidden">
+
+            <h2>File</h2>
+
+            <div class="info-row">
+                <span>Nama</span>
+                <strong id="fileName">-</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Ukuran</span>
+                <strong id="imageSize">-</strong>
+            </div>
+
+            <div id="status" class="status">
+                -
+            </div>
+
+        </section>
+
+        <!-- Sprite Settings -->
+<section id="spriteSettings" class="sprite-settings hidden">
+
+    <h2>Sprite Size</h2>
+
+    <div class="sprite-size-options">
+
+        <label class="sprite-size-option">
+            <input
+                type="radio"
+                name="spriteSize"
+                value="32"
+            >
+            <span>32 × 32</span>
+        </label>
+
+        <label class="sprite-size-option">
+            <input
+                type="radio"
+                name="spriteSize"
+                value="64"
+            >
+            <span>64 × 64</span>
+        </label>
+
+        <label class="sprite-size-option">
+            <input
+                type="radio"
+                name="spriteSize"
+                value="128"
+            >
+            <span>128 × 128</span>
+        </label>
+
+    </div>
+
+    <div id="spriteCalculation" class="sprite-calculation hidden">
+
+        <div class="calculation-row">
+            <span>Sprite Size</span>
+            <strong id="selectedSpriteSize">-</strong>
+        </div>
+
+        <div class="calculation-row">
+            <span>Kolom</span>
+            <strong id="spriteColumns">-</strong>
+        </div>
+
+        <div class="calculation-row">
+            <span>Baris</span>
+            <strong id="spriteRows">-</strong>
+        </div>
+
+        <div class="calculation-row total-row">
+            <span>Total Sprite</span>
+            <strong id="totalSprites">-</strong>
+        </div>
+
+        <div
+            id="spriteSizeStatus"
+            class="sprite-size-status"
+        >
+            -
+        </div>
+
+    </div>
+
+</section>
+
+      <!-- Crop Mode -->
+<section id="cropSettings" class="crop-settings hidden">
+
+    <h2>Crop Mode</h2>
+
+    <div class="crop-mode-options">
+
+        <label class="crop-mode-option">
+
+            <input
+                type="radio"
+                name="cropMode"
+                value="single"
+            >
+
+            <span>Single Sprite</span>
+
+        </label>
+
+
+        <label class="crop-mode-option">
+
+            <input
+                type="radio"
+                name="cropMode"
+                value="long"
+            >
+
+            <span>Sprite Panjang</span>
+
+        </label>
+
+
+        <label class="crop-mode-option">
+
+            <input
+                type="radio"
+                name="cropMode"
+                value="multi"
+            >
+
+            <span>Multi Sprite</span>
+
+        </label>
+
+    </div>
+
+
+    <!-- Single / Long -->
+
+    <div
+        id="singleCropInput"
+        class="crop-input hidden"
+    >
+
+        <label for="singleSpriteNumber">
+            Crop Sprite Number
+        </label>
+
+        <input
+            id="singleSpriteNumber"
+            type="number"
+            min="1"
+            placeholder="Contoh: 15"
+        >
+
+    </div>
+
+
+    <!-- Multi -->
+
+    <div
+        id="multiCropInput"
+        class="crop-input hidden"
+    >
+
+        <div id="rangeList">
+
+            <div class="sprite-range">
+
+                <span>Sprite</span>
+
+                <input
+                    type="number"
+                    class="range-start"
+                    min="1"
+                    placeholder="Mulai"
+                >
+
+                <span>hingga</span>
+
+                <input
+                    type="number"
+                    class="range-end"
+                    min="1"
+                    placeholder="Akhir"
+                >
+
+                <button
+                    type="button"
+                    class="remove-range"
+                    title="Hapus range"
+                >
+                    −
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="addRange"
+            type="button"
+            class="add-range"
+        >
+            +
+        </button>
+
+    </div>
+<div id="customNameInput" class="crop-input custom-name-input">
+
+    <label for="customFileName">
+        Save Nama Item
+    </label>
+
+    <input
+        id="customFileName"
+        type="text"
+        placeholder="Contoh: Pickaxe"
+    >
+
+</div>
+<div class="download-scale">
+
+    <h3>Ukuran Download</h3>
+
+    <div class="download-scale-options">
+
+        <label>
+            <input
+                type="radio"
+                name="downloadScale"
+                value="1"
+                checked
+            >
+            <span>Original</span>
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="downloadScale"
+                value="2"
+            >
+            <span>2x</span>
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="downloadScale"
+                value="4"
+            >
+            <span>4x</span>
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="downloadScale"
+                value="8"
+            >
+            <span>8x</span>
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="downloadScale"
+                value="16"
+            >
+            <span>16x</span>
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="downloadScale"
+                value="32"
+            >
+            <span>32x</span>
+        </label>
+
+    </div>
+
+</div>
+  
+    <button
+        id="cropButton"
+        type="button"
+        class="crop-button"
+    >
+        CROP SPRITE
+    </button>
+
+
+    <div
+        id="cropStatus"
+        class="crop-status hidden"
+    ></div>
+  <div
+    id="cropPreview"
+    class="crop-preview hidden"
+>
+
+    <h3>Hasil Crop</h3>
+
+    <div id="cropPreviewList"></div>
+    <button
+    id="downloadCropButton"
+    type="button"
+    class="download-crop-button"
+>
+    DOWNLOAD HASIL
+    </button>
+  </div>
+
+</section>
+      
+        <!-- Image Preview -->
+        <section id="previewSection" class="preview-section hidden">
+
+    <h2>Preview</h2>
+
+    <div class="zoom-controls">
+
+        <button id="zoomOut" type="button">−</button>
+
+        <span id="zoomLevel">100%</span>
+
+        <button id="zoomIn" type="button">+</button>
+
+        <button id="zoomFit" type="button">Fit</button>
+
+    </div>
+
+    <div class="grid-options">
+
+    <label class="toggle-option">
+
+        <input
+            type="checkbox"
+            id="showSpriteNumbers"
+            checked
+        >
+
+        <span>Tampilkan Nomor Sprite</span>
+
+    </label>
+
+    </div>
+
+    <div id="previewContainer" class="preview-container">
+
+        <div id="previewStage" class="preview-stage">
+
+            <img
+                id="imagePreview"
+                alt="Sprite Sheet Preview"
+            >
+
+            <canvas id="gridCanvas"></canvas>
+
+        </div>
+
+    </div>
+
+    <div class="preview-background">
+
+        <span>Background</span>
+
+        <label>
+            <input
+                type="radio"
+                name="previewBackground"
+                value="black"
+                checked
+            >
+            Hitam
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="previewBackground"
+                value="white"
+            >
+            Putih
+        </label>
+
+    </div>
+
+</section>
+
+    </main>
+<div id="tamperWarning" class="tamper-warning hidden">
+    <div class="tamper-warning-content">
+
+        <div class="tamper-warning-icon">⚠</div>
+
+        <h1>SOURCE CODE TELAH DIMANIPULASI!</h1>
+
+        <p>
+            Atribusi asli telah diubah,
+            dihapus, atau dimodifikasi.
+        </p>
+
+        <p>
+            Seluruh fungsi aplikasi telah dinonaktifkan.
+        </p>
+
+        <div class="tamper-contact">
+            Harap konsultasikan kepada pembuat asli:
+
+            <strong>Instagram @boomingred.gti</strong>
+          <strong>Discord @boomingred</strong>
+          <strong>Tiktok @profitwithedit</strong>
+        </div>
+
+        <small>Crafted by BoomingRED</small>
+
+    </div>
+</div>
+    <script src="script.js"></script>
+
+</body>
+</html>

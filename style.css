@@ -1,0 +1,1429 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #f9fafb;
+}
+
+.container {
+    width: min(900px, 92%);
+    margin: 40px auto;
+}
+
+h1 {
+    margin-bottom: 5px;
+    font-size: 32px;
+}
+
+.subtitle {
+    margin-top: 0;
+    color: #9ca3af;
+}
+
+
+/* =========================
+   UPLOAD
+========================= */
+
+.upload-section {
+    margin-top: 30px;
+}
+
+.drop-zone {
+    border: 2px dashed #4b5563;
+    border-radius: 14px;
+    padding: 50px 20px;
+
+    text-align: center;
+
+    background: #1f2937;
+
+    transition:
+        border-color 0.2s,
+        background 0.2s;
+}
+
+.drop-zone.drag-over {
+    border-color: #60a5fa;
+    background: #26364d;
+}
+
+.upload-icon {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.drop-zone h2 {
+    margin: 10px 0;
+}
+
+.drop-zone p {
+    color: #9ca3af;
+    margin: 10px 0;
+}
+
+.drop-zone button {
+    border: none;
+    border-radius: 8px;
+
+    padding: 12px 20px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.drop-zone button:hover {
+    background: #1d4ed8;
+}
+
+.drop-zone small {
+    display: block;
+    margin-top: 15px;
+    color: #6b7280;
+}
+
+
+/* =========================
+   FILE INFO
+========================= */
+
+.file-info {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: #1f2937;
+
+    border-radius: 12px;
+}
+
+.file-info h2 {
+    margin-top: 0;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #374151;
+}
+
+.info-row:last-of-type {
+    border-bottom: none;
+}
+
+.info-row span {
+    color: #9ca3af;
+}
+
+.info-row strong {
+    text-align: right;
+    word-break: break-all;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    margin-top: 15px;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    background: #064e3b;
+    color: #6ee7b7;
+
+    text-align: center;
+    font-weight: bold;
+}
+
+.status.error {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+
+/* =========================
+   PREVIEW
+========================= */
+
+.preview-section {
+    margin-top: 25px;
+}
+
+.preview-section h2 {
+    margin-bottom: 12px;
+}
+
+.preview-container {
+    padding: 20px;
+
+    background: #000000 !important;
+
+    border-radius: 12px;
+
+    overflow: auto;
+
+    max-height: 600px;
+
+    text-align: center;
+
+    transition: background 0.2s ease;
+}
+
+.preview-container.white-background {
+    background: #ffffff !important;
+}
+
+.preview-container img {
+    display: inline-block;
+
+    max-width: 100%;
+    height: auto;
+
+    image-rendering: pixelated;
+}
+
+.preview-background {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-top: 12px;
+
+    color: #9ca3af;
+
+    font-size: 14px;
+}
+
+.preview-background label {
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    cursor: pointer;
+
+    color: #d1d5db;
+}
+
+.preview-background input {
+    cursor: pointer;
+}
+
+/* =========================
+   HIDDEN
+========================= */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        margin: 25px auto;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .drop-zone {
+        padding: 40px 15px;
+    }
+
+    .info-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .info-row strong {
+        text-align: left;
+    }
+
+}
+
+/* =========================
+   SPRITE SETTINGS
+========================= */
+
+.sprite-settings {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: #1f2937;
+
+    border-radius: 12px;
+}
+
+.sprite-settings h2 {
+    margin-top: 0;
+}
+
+
+/* Sprite size buttons */
+
+.sprite-size-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+.sprite-size-option {
+    position: relative;
+
+    cursor: pointer;
+}
+
+.sprite-size-option input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.sprite-size-option span {
+    display: block;
+
+    padding: 14px;
+
+    text-align: center;
+
+    border: 2px solid #374151;
+
+    border-radius: 8px;
+
+    background: #111827;
+
+    color: #d1d5db;
+
+    font-weight: bold;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.sprite-size-option span:hover {
+    border-color: #60a5fa;
+}
+
+
+/* Selected size */
+
+.sprite-size-option input:checked + span {
+    border-color: #2563eb;
+
+    background: #1e3a8a;
+
+    color: #ffffff;
+}
+
+
+/* Calculation */
+
+.sprite-calculation {
+    margin-top: 20px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #374151;
+}
+
+.calculation-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 9px 0;
+
+    border-bottom: 1px solid #374151;
+}
+
+.calculation-row span {
+    color: #9ca3af;
+}
+
+.calculation-row strong {
+    color: #f9fafb;
+
+    text-align: right;
+}
+
+.calculation-row.total-row {
+    border-bottom: none;
+
+    margin-top: 5px;
+
+    font-size: 17px;
+}
+
+
+/* Size validation status */
+
+.sprite-size-status {
+    margin-top: 15px;
+
+    padding: 11px;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    background: #064e3b;
+
+    color: #6ee7b7;
+}
+
+.sprite-size-status.error {
+    background: #7f1d1d;
+
+    color: #fecaca;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    .sprite-size-options {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================
+   ZOOM CONTROLS
+========================= */
+
+.zoom-controls {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-bottom: 12px;
+}
+
+.zoom-controls button {
+    min-width: 40px;
+    height: 36px;
+
+    padding: 0 12px;
+
+    border: 1px solid #374151;
+
+    border-radius: 7px;
+
+    background: #1f2937;
+
+    color: #f9fafb;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.zoom-controls button:hover {
+    background: #374151;
+}
+
+#zoomLevel {
+    min-width: 65px;
+
+    text-align: center;
+
+    color: #d1d5db;
+
+    font-size: 14px;
+}
+
+/* =========================
+   GRID OPTIONS
+========================= */
+
+.grid-options {
+    display: flex;
+
+    justify-content: center;
+
+    margin-bottom: 12px;
+}
+
+.toggle-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #d1d5db;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    user-select: none;
+}
+
+.toggle-option input {
+    width: 16px;
+    height: 16px;
+
+    cursor: pointer;
+}
+
+/* =========================
+   PREVIEW STAGE
+========================= */
+
+.preview-stage {
+    position: relative;
+
+    display: inline-block;
+
+    line-height: 0;
+
+    transform-origin: top left;
+}
+
+.preview-stage img {
+    display: block;
+
+    max-width: none;
+
+    height: auto;
+
+    image-rendering: pixelated;
+}
+
+#gridCanvas {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .zoom-controls {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* =========================
+   CROP SETTINGS
+========================= */
+
+.crop-settings {
+    margin-top: 25px;
+
+    padding: 20px;
+
+    background: #1f2937;
+
+    border-radius: 12px;
+}
+
+.crop-settings h2 {
+    margin-top: 0;
+}
+
+
+/* =========================
+   CROP MODE
+========================= */
+
+.crop-mode-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 10px;
+}
+
+.crop-mode-option {
+    position: relative;
+
+    cursor: pointer;
+}
+
+.crop-mode-option input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.crop-mode-option span {
+    display: block;
+
+    padding: 14px;
+
+    border: 2px solid #374151;
+
+    border-radius: 8px;
+
+    background: #111827;
+
+    color: #d1d5db;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.crop-mode-option span:hover {
+    border-color: #60a5fa;
+}
+
+.crop-mode-option input:checked + span {
+    border-color: #2563eb;
+
+    background: #1e3a8a;
+
+    color: #ffffff;
+}
+
+
+/* =========================
+   CROP INPUT
+========================= */
+
+.crop-input {
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #374151;
+}
+
+
+/* Single input */
+
+#singleCropInput {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+#singleCropInput label {
+    color: #d1d5db;
+
+    font-weight: bold;
+}
+
+#singleSpriteNumber {
+    width: 140px;
+}
+/* Custom File Name */
+
+.custom-name-input {
+    display: none;
+}
+
+.crop-settings:has(.crop-mode-option input:checked)
+.custom-name-input {
+    display: block;
+}
+
+#customFileName {
+    display: block;
+
+    width: 100%;
+    padding: 10px;
+
+    border: 1px solid #4b5563;
+    border-radius: 7px;
+
+    background: #111827;
+    color: #f9fafb;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+#customFileName:focus {
+    border-color: #3b82f6;
+}
+
+.custom-name-input label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    color: #d1d5db;
+    font-weight: bold;
+}
+
+/* General number inputs */
+
+.crop-input input[type="number"] {
+    padding: 10px;
+
+    border: 1px solid #4b5563;
+
+    border-radius: 7px;
+
+    background: #111827;
+
+    color: #f9fafb;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+.crop-input input[type="number"]:focus {
+    border-color: #3b82f6;
+}
+
+
+/* =========================
+   RANGE
+========================= */
+
+.sprite-range {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    flex-wrap: wrap;
+}
+
+.sprite-range > span {
+    color: #d1d5db;
+}
+
+.range-start,
+.range-end {
+    width: 100px;
+}
+
+.remove-range {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #7f1d1d;
+
+    color: #fecaca;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.remove-range:hover {
+    background: #991b1b;
+}
+
+
+/* =========================
+   ADD RANGE
+========================= */
+
+.add-range {
+    width: 40px;
+    height: 36px;
+
+    border: 1px solid #374151;
+
+    border-radius: 7px;
+
+    background: #111827;
+
+    color: #f9fafb;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+.add-range:hover {
+    background: #374151;
+}
+
+
+/* =========================
+   CROP BUTTON
+========================= */
+
+.crop-button {
+    width: 100%;
+
+    margin-top: 25px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.crop-button:hover {
+    background: #1d4ed8;
+}
+
+
+/* =========================
+   CROP STATUS
+========================= */
+
+.crop-status {
+    margin-top: 15px;
+
+    padding: 11px;
+
+    border-radius: 8px;
+
+    background: #064e3b;
+
+    color: #6ee7b7;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+.crop-status.error {
+    background: #7f1d1d;
+
+    color: #fecaca;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .crop-mode-options {
+        grid-template-columns: 1fr;
+    }
+
+    #singleCropInput {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    #singleSpriteNumber {
+        width: 100%;
+    }
+
+}
+
+/* =========================
+   CROP PREVIEW
+========================= */
+
+.crop-preview {
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #374151;
+}
+
+.crop-preview h3 {
+    margin-top: 0;
+
+    color: #f9fafb;
+}
+
+#cropPreviewList {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    align-items: flex-start;
+}
+
+.crop-result-item {
+    padding: 10px;
+
+    border: 1px solid #374151;
+
+    border-radius: 8px;
+
+    background: #111827;
+
+    text-align: center;
+}
+
+.crop-result-item img {
+    display: block;
+
+    max-width: 256px;
+    max-height: 256px;
+
+    image-rendering: pixelated;
+
+    background: #000000;
+}
+
+.crop-result-name {
+    margin-top: 8px;
+
+    color: #d1d5db;
+
+    font-size: 13px;
+}
+
+/* =========================
+   DOWNLOAD CROP
+========================= */
+
+.download-crop-button {
+    width: 100%;
+
+    margin-top: 20px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #059669;
+
+    color: #ffffff;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.download-crop-button:hover {
+    background: #047857;
+}
+
+.download-crop-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+/* =========================
+   DOWNLOAD SCALE
+========================= */
+
+.download-scale {
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #374151;
+}
+
+.download-scale h3 {
+    margin-top: 0;
+
+    color: #f9fafb;
+}
+
+.download-scale-options {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, 1fr);
+
+    gap: 8px;
+}
+
+.download-scale-options label {
+    position: relative;
+
+    cursor: pointer;
+}
+
+.download-scale-options input {
+    position: absolute;
+
+    opacity: 0;
+
+    pointer-events: none;
+}
+
+.download-scale-options span {
+    display: block;
+
+    padding: 10px 6px;
+
+    border: 2px solid #374151;
+
+    border-radius: 7px;
+
+    background: #111827;
+
+    color: #d1d5db;
+
+    text-align: center;
+
+    font-weight: bold;
+}
+
+.download-scale-options span:hover {
+    border-color: #60a5fa;
+}
+
+.download-scale-options
+input:checked + span {
+    border-color: #2563eb;
+
+    background: #1e3a8a;
+
+    color: #ffffff;
+}
+
+
+@media (max-width: 600px) {
+
+    .download-scale-options {
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+}
+
+/* =========================
+   CRIMSON DARK THEME
+========================= */
+
+:root {
+    --bg-main: #12090D;
+    --bg-panel: #241017;
+    --bg-input: #190B11;
+
+    --border-main: #571D32;
+
+    --crimson: #DC143C;
+    --crimson-hover: #F02D50;
+    --crimson-dark: #8B102E;
+
+    --text-main: #F9FAFB;
+    --text-muted: #B9A1A9;
+}
+
+/* Main Background */
+
+body {
+    background: var(--bg-main);
+    color: var(--text-main);
+}
+
+/* Panels */
+
+.drop-zone,
+.file-info,
+.sprite-settings,
+.crop-settings {
+    background: var(--bg-panel);
+}
+
+.file-info,
+.sprite-settings,
+.crop-settings {
+    border: 1px solid var(--border-main);
+}
+
+.drop-zone {
+    border-color: var(--border-main);
+}
+
+.drop-zone.drag-over {
+    border-color: var(--crimson);
+    background: #32101D;
+}
+
+/* Text */
+
+.subtitle,
+.info-row span,
+.calculation-row span,
+.preview-background,
+.preview-background label,
+.crop-mode-option span,
+.sprite-size-option span,
+.download-scale-options span {
+    color: var(--text-muted);
+}
+
+/* Inputs */
+
+.crop-input input[type="number"],
+#customFileName {
+    background: var(--bg-input);
+    border-color: var(--border-main);
+    color: var(--text-main);
+}
+
+.crop-input input[type="number"]:focus,
+#customFileName:focus {
+    border-color: var(--crimson);
+}
+
+/* Selected Options */
+
+.sprite-size-option input:checked + span,
+.crop-mode-option input:checked + span,
+.download-scale-options input:checked + span {
+    border-color: var(--crimson);
+    background: var(--crimson-dark);
+    color: #ffffff;
+}
+
+/* Option Hover */
+
+.sprite-size-option span:hover,
+.crop-mode-option span:hover,
+.download-scale-options span:hover {
+    border-color: var(--crimson);
+}
+
+/* Buttons */
+
+.drop-zone button,
+.crop-button {
+    background: var(--crimson);
+    color: #ffffff;
+}
+
+.drop-zone button:hover,
+.crop-button:hover {
+    background: var(--crimson-hover);
+}
+
+.zoom-controls button,
+.add-range {
+    background: var(--bg-input);
+    border-color: var(--border-main);
+    color: var(--text-main);
+}
+
+.zoom-controls button:hover,
+.add-range:hover {
+    background: var(--crimson-dark);
+}
+
+/* Range Remove Button */
+
+.remove-range {
+    background: var(--crimson-dark);
+    color: #ffffff;
+}
+
+.remove-range:hover {
+    background: var(--crimson);
+}
+
+/* Status */
+
+.status,
+.sprite-size-status,
+.crop-status {
+    background: #35101E;
+    color: #FFB7C6;
+}
+
+.status.error,
+.sprite-size-status.error,
+.crop-status.error {
+    background: #54101F;
+    color: #FFD4DC;
+}
+
+/* Crop Preview */
+
+.crop-preview {
+    border-color: var(--border-main);
+}
+
+.crop-result-item {
+    background: var(--bg-input);
+    border-color: var(--border-main);
+}
+
+/* Download Button */
+
+.download-crop-button {
+    background: var(--crimson-dark);
+    color: #ffffff;
+}
+
+.download-crop-button:hover {
+    background: var(--crimson);
+}
+
+/* Preview Background */
+
+.preview-container {
+    border: 1px solid var(--border-main);
+}
+
+/* =========================
+   CRIMSON OPTION BUTTONS
+========================= */
+
+/* Normal State */
+
+.sprite-size-option span,
+.crop-mode-option span,
+.download-scale-options span {
+    background: #190B11 !important;
+    border-color: #571D32 !important;
+    color: #B9A1A9 !important;
+}
+
+/* Hover State */
+
+.sprite-size-option span:hover,
+.crop-mode-option span:hover,
+.download-scale-options span:hover {
+    background: #32101D !important;
+    border-color: #DC143C !important;
+    color: #FFFFFF !important;
+}
+
+/* Selected State */
+
+.sprite-size-option input:checked + span,
+.crop-mode-option input:checked + span,
+.download-scale-options input:checked + span {
+    background: #8B102E !important;
+    border-color: #DC143C !important;
+    color: #FFFFFF !important;
+}
+
+/* Crimson Section Dividers */
+
+.crop-input,
+.download-scale,
+.crop-preview {
+    border-top-color: #571D32 !important;
+}
+
+/* Crimson Information Dividers */
+
+.info-row,
+.calculation-row {
+    border-bottom-color: #571D32 !important;
+}
+
+/* Calculation Section Divider */
+
+.sprite-calculation {
+    border-top-color: #571D32 !important;
+}
+
+
+.tamper-warning {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+
+    background: #12090D;
+    color: #F9FAFB;
+
+    text-align: center;
+}
+
+.tamper-warning.hidden {
+    display: none !important;
+}
+
+.tamper-warning-content {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 30px 22px;
+
+    background: #241017;
+    border: 2px solid #DC143C;
+    border-radius: 16px;
+
+    box-shadow: 0 0 35px rgba(220, 20, 60, 0.2);
+}
+
+.tamper-warning-icon {
+    color: #DC143C;
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.tamper-warning-content h1 {
+    margin: 15px 0;
+    color: #F02D50;
+    font-size: 25px;
+}
+
+.tamper-warning-content p {
+    color: #D6C5CB;
+    line-height: 1.6;
+}
+
+.tamper-contact {
+    margin-top: 25px;
+    padding: 18px 10px;
+
+    background: #190B11;
+    border: 1px solid #571D32;
+    border-radius: 10px;
+
+    line-height: 1.8;
+}
+
+.tamper-contact strong {
+    display: block;
+    color: #F02D50;
+    font-size: 19px;
+}
+
+.tamper-warning-content small {
+    display: block;
+    margin-top: 25px;
+    color: #B9A1A9;
+}
+
+/* =========================
+   BOOMINGRED BRAND BADGE
+========================= */
+
+#brandAttribution {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    width: fit-content;
+
+    margin: 12px 0 0;
+    padding: 8px 14px;
+
+    background: linear-gradient(
+        120deg,
+        #35101E,
+        #1D0B12
+    );
+
+    border: 1px solid #7A1B38;
+    border-left: 3px solid #DC143C;
+    border-radius: 6px;
+
+    color: #FFCAD5;
+
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+
+    text-shadow: 0 0 8px rgba(220, 20, 60, 0.35);
+
+    box-shadow:
+        0 0 12px rgba(220, 20, 60, 0.10),
+        inset 0 0 10px rgba(220, 20, 60, 0.06);
+}
+
+/* Crimson glowing dot */
+
+#brandAttribution::before {
+    content: "";
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #F02D50;
+
+    box-shadow:
+        0 0 5px #F02D50,
+        0 0 10px rgba(240, 45, 80, 0.8);
+}
