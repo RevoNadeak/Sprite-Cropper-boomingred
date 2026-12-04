@@ -143,47 +143,65 @@
 
     <h2>Crop Mode</h2>
 
-    <div class="crop-mode-options">
 
-        <label class="crop-mode-option">
+<div class="crop-mode-options">
 
-            <input
-                type="radio"
-                name="cropMode"
-                value="single"
-            >
+    <label class="crop-mode-option">
 
-            <span>Single Sprite</span>
+        <input
+            type="radio"
+            name="cropMode"
+            value="single"
+        >
 
-        </label>
+        <span>
+            Single Sprite
+            <small>
+                Memotong satu sprite.
+            </small>
+        </span>
 
-
-        <label class="crop-mode-option">
-
-            <input
-                type="radio"
-                name="cropMode"
-                value="long"
-            >
-
-            <span>Sprite Panjang</span>
-
-        </label>
+    </label>
 
 
-        <label class="crop-mode-option">
+    <label class="crop-mode-option">
 
-            <input
-                type="radio"
-                name="cropMode"
-                value="multi"
-            >
+        <input
+            type="radio"
+            name="cropMode"
+            value="long"
+        >
 
-            <span>Multi Sprite</span>
+        <span>
+            Sprite Panjang
+            <small>
+                Cocok untuk item berukuran panjang (Ex:Sword, Scythe, etc) Biasanya terdapat dalam sheet "player_longhanditem"
+            </small>
+        </span>
 
-        </label>
+    </label>
 
-    </div>
+
+    <label class="crop-mode-option">
+
+        <input
+            type="radio"
+            name="cropMode"
+            value="multi"
+        >
+
+        <span>
+            Multi Sprite
+            <small>
+                Cocok untuk item dengan animasi yang terdiri
+                dari beberapa frame.
+            </small>
+        </span>
+
+    </label>
+
+</div>
+
 
 
     <!-- Single / Long -->

@@ -2,6 +2,85 @@ let currentImage = null;
 let croppedResults = [];
 let zoomScale = 1;
 let currentFileName = "";
+let customBaseName = "";
+
+const OFFICIAL_BRAND = "by BoomingRED";
+
+const tamperWarning =
+    document.getElementById("tamperWarning");
+
+let applicationLocked = false;
+
+
+function lockApplication() {
+
+    if (applicationLocked) {
+        return;
+    }
+
+    applicationLocked = true;
+
+    tamperWarning.classList.remove("hidden");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function verifyBrandIntegrity() {
+
+    const attribution =
+        document.getElementById("brandAttribution");
+
+    if (
+        !attribution ||
+        attribution.textContent !== OFFICIAL_BRAND
+    ) {
+
+        lockApplication();
+
+        return false;
+
+    }
+
+    return !applicationLocked;
+
+}
+
+
+// Pemeriksaan saat aplikasi dibuka
+verifyBrandIntegrity();
+
+
+// Pantau perubahan atribusi selama aplikasi berjalan
+const brandObserver = new MutationObserver(function () {
+
+    verifyBrandIntegrity();
+
+});
+
+brandObserver.observe(document.body, {
+    childList: true,
+    characterData: true,
+    subtree: true
+});
+
+
+// Pemeriksaan tambahan sebelum interaksi pengguna
+document.addEventListener(
+    "click",
+    function (event) {
+
+        if (!verifyBrandIntegrity()) {
+
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+        }
+
+    },
+    true
+);
 
 const previewStage =
     document.getElementById("previewStage");
@@ -129,6 +208,9 @@ const addRange =
 
 const cropButton =
     document.getElementById("cropButton");
+
+const customFileName =
+    document.getElementById("customFileName");
 
 const cropStatus =
     document.getElementById("cropStatus");
@@ -648,7 +730,7 @@ function drawSpriteGrid() {
 
     // Grid
     gridContext.strokeStyle =
-    "rgba(128, 128, 128, 0.7)";
+    "rgba(220, 20, 60, 0.75)";
 
     gridContext.lineWidth = 1;
 
@@ -1103,7 +1185,13 @@ cropButton.addEventListener(
 
         const mode =
             selectedMode.value;
+customBaseName =
+    customFileName.value.trim();
 
+if (!customBaseName) {
+    showCropError("Masukkan nama file terlebih dahulu.");
+    return;
+}
 
         if (
             mode === "single" ||
@@ -1225,58 +1313,14 @@ async function validateSingleMode(mode) {
         await canvasToPNG(canvas);
 
 
-    let baseName;
-
-
-if (mode === "long") {
-
-    baseName =
-        currentFileName +
-        "_" +
-        number +
-        "_" +
-        (number + 1);
-
-} else {
-
-    baseName =
-        currentFileName +
-        "_" +
-        number;
-
-}
-
-
-if (mode === "long") {
-
-    resultName =
-        currentFileName +
-        "_" +
-        number +
-        "_" +
-        (number + 1) +
-        ".png";
-
-} else {
-
-    resultName =
-        currentFileName +
-        "_" +
-        number +
-        ".png";
-
-}
-
-
-croppedResults = [
+    croppedResults = [
     {
-        name: resultName,
-
+        baseName: customBaseName,
         blob: blob,
-
         spriteNumber: number
     }
 ];
+
 displayCropResults();
 
     showCropSuccess(
@@ -1426,17 +1470,19 @@ async function validateMultiMode() {
                 await canvasToPNG(canvas);
 
 
-            croppedResults.push({
+            const sequence =
+    croppedResults.length + 1;
+
+croppedResults.push({
 
     baseName:
-        currentFileName +
+        customBaseName +
         "_" +
-        spriteNumber,
+        sequence,
 
     blob: blob,
 
-    spriteNumber:
-        spriteNumber
+    spriteNumber: spriteNumber
 
 });
 
@@ -1696,7 +1742,14 @@ function displayCropResults() {
             "crop-result-name";
 
         name.textContent =
-            result.name;
+    getScaledFileName(
+        result,
+        Number(
+            document.querySelector(
+                'input[name="downloadScale"]:checked'
+            ).value
+        )
+    );
 
 
         image.src =
