@@ -106,6 +106,8 @@ const showSpriteNumbers =
     document.getElementById(
         "showSpriteNumbers"
     );
+const showSpriteGrid =
+    document.getElementById("showSpriteGrid");
 const fileInput = document.getElementById("fileInput");
 const selectButton = document.getElementById("selectButton");
 const dropZone = document.getElementById("dropZone");
@@ -533,7 +535,12 @@ function loadPNG(file) {
         zoomScale = 1;
 
 updateZoom();
+// Default sprite size: 32 × 32
+spriteSizeOptions.forEach(function (option) {
+    option.checked = option.value === "32";
+});
 
+calculateSpriteGrid(32);
 
         // Bersihkan object URL ketika gambar selesai digunakan
         imagePreview.onload = function () {
@@ -728,14 +735,14 @@ function drawSpriteGrid() {
     );
 
 
+    if (showSpriteGrid.checked) {
+
     // Grid
     gridContext.strokeStyle =
-    "rgba(220, 20, 60, 0.75)";
+        "rgba(220, 20, 60, 0.75)";
 
     gridContext.lineWidth = 1;
-
-
-    for (let x = 0; x <= columns; x++) {
+for (let x = 0; x <= columns; x++) {
 
         const position =
             x * spriteSize + 0.5;
@@ -777,6 +784,8 @@ function drawSpriteGrid() {
         gridContext.stroke();
 
     }
+}
+    
 
   if (showSpriteNumbers.checked) {
     // Nomor sprite
@@ -876,6 +885,12 @@ showSpriteNumbers.addEventListener(
 
         drawSpriteGrid();
 
+    }
+);
+showSpriteGrid.addEventListener(
+    "change",
+    function () {
+        drawSpriteGrid();
     }
 );
 function clearGrid() {
